@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Colors */
+  --very-dark-grayish-blue: hsl(217, 19%, 35%);
+  --desaturated-dark-blue: hsl(214, 17%, 51%);
+  --grayish-blue: hsl(212, 23%, 69%);
+  --light-grayish-blue: hsl(210, 46%, 95%);
+
+  /* Typography */
+  --font-size: 13px;
+  --fw-normal: 500;
+  --fw-bold: 700;
+  --font-family: 'Manrope', sans-serif;
+}
+
+body {
+  height: 100vh;
+  width: 100vw;
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  background: var(--light-grayish-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .container {
+    width: 730px;
+    display: flex;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    /* overflow: hidden; */
+
+    .drawers-img {
+      img {
+        object-fit: cover;
+        height: 100%;
+        width: 300px;
+        display: block;
+        border-radius: 10px 0 0 10px;
+      }
+    }
+
+    .information {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 30px 40px;
+
+      .header {
+        color: var(--very-dark-grayish-blue);
+        font-weight: var(--fw-bold);
+        font-size: 20px;
+        margin-bottom: 15px;
+        line-height: 1.4;
+      }
+
+      .description {
+        color: var(--desaturated-dark-blue);
+        font-weight: var(--fw-normal);
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .author {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+
+        .author-img {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+
+          img {
+            border-radius: 50%;
+            width: 40px;
+          }
+
+          div:first-child {
+            font-weight: var(--fw-bold);
+            color: var(--very-dark-grayish-blue);
+          }
+
+          div:last-child {
+            color: var(--grayish-blue);
+            font-weight: var(--fw-normal);
+          }
+        }
+
+        .share-links {
+          border-radius: 50%;
+          padding: 8px;
+          background: var(--light-grayish-blue);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          /* position: relative; */
+
+          img {
+            width: 15px;
+          }
+        }
+
+        .share-popup {
+          position: absolute;
+          bottom: 45px;
+          right: 10%;
+          transform: translateX(50%);
+          background-color: var(--very-dark-grayish-blue);
+          color: var(--grayish-blue);
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          padding: 15px 25px;
+          border-radius: 10px;
+          font-size: 12px;
+          font-weight: var(--fw-bold);
+          letter-spacing: 5px;
+          text-transform: uppercase;
+          visibility: hidden;
+          opacity: 0;
+          transition: opacity 0.3s ease;
+
+          img {
+            width: 16px;
+            cursor: pointer;
+          }
+
+          .popup-arrow {
+            position: absolute;
+            bottom: -6px;
+            right: 80px;
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 6px solid var(--very-dark-grayish-blue);
+          }
+        }
+
+        .share-popup.active {
+          visibility: visible;
+          opacity: 1;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+    height: auto;
+
+    .container {
+      flex-direction: column;
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+
+      .drawers-img {
+        img {
+          width: 100%;
+          height: auto;
+          border-radius: 10px 10px 0 0;
+        }
+      }
+
+      .information {
+        padding: 25px 20px;
+
+        .header {
+          font-size: 16px;
+          margin-bottom: 10px;
+        }
+
+        .description {
+          font-size: var(--font-size);
+          margin-bottom: 15px;
+        }
+
+        .author {
+          position: relative;
+
+          .share-popup {
+            bottom: 0;
+            right: 0;
+            left: 0;
+            transform: none;
+            border-radius: 0 0 10px 10px;
+            justify-content: center;
+            padding: 15px 25px;
+
+            .popup-arrow {
+              display: none;
+            }
+          }
+        }
+
+        .share-popup.active {
+          position: absolute;
+          visibility: visible;
+          opacity: 1;
+          width: 100%;
+        }
+
+        .share-popup.active ~ .share-links {
+          background: var(--desaturated-dark-blue);
+        }
+      }
+    }
+  }
+}
